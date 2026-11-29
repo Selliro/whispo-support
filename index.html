@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Whispo</title>
+<meta name="description" content="Get help with the Whispo Shopify theme: documentation, changelog and support requests.">
+<style>
+  /* ---- Page layout (outside the embeddable form) ---- */
+  :root {
+    --ink: #141414;
+    --ink-soft: #4b4f56;
+    --muted: #6b7280;
+    --line: #e7e5e0;
+    --paper: #faf9f6;
+    --card: #ffffff;
+    --accent: #1f6feb;
+    --wrap: 1180px;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+  .skip-link {
+    position: absolute; left: 16px; top: -48px; z-index: 100;
+    padding: 8px 14px; background: var(--ink); color: #fff; border-radius: 6px; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 249, 246, .92);
+    backdrop-filter: saturate(160%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a { text-decoration: none; font-size: 15px; color: var(--ink-soft); }
+  .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    background: var(--ink); color: #fff !important;
+    transition: transform .15s, background .15s;
+  }
+  .btn:hover { background: #000; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--ink) !important; border: 1px solid var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff !important; }
+  .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px 0; }
+
+  /* Hero */
+  .hero { padding: 88px 0 56px; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .hero h1 { margin: 0; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
+  .hero .rule { width: 56px; height: 3px; background: var(--accent); border: 0; margin: 28px auto; border-radius: 3px; }
+  .hero p { margin: 0 auto; max-width: 520px; font-size: 18px; color: var(--ink-soft); }
+
+  /* Option cards */
+  .options { padding-bottom: 96px; }
+  .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .option {
+    display: flex; flex-direction: column;
+    padding: 28px; background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .option:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.06); }
+  .option-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: #eef3fd; color: var(--accent); margin-bottom: 20px;
+  }
+  .option h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.01em; }
+  .option p { margin: 0 0 20px; color: var(--ink-soft); font-size: 15px; flex: 1; }
+  .option .more { font-weight: 600; font-size: 15px; }
+  .option .more::after { content: " →"; transition: margin .2s; }
+  .option:hover .more::after { margin-left: 4px; }
+
+  /* Section headings */
+  .section { padding: 96px 0; border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: 48px; max-width: 640px; }
+  .section-head h2 { margin: 0 0 12px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -.025em; }
+  .section-head p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+
+  /* Support request: info column + form */
+  .support-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+  .support-aside { position: sticky; top: 100px; display: grid; gap: 20px; }
+  .info-block { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .info-block h3 { margin: 0 0 14px; font-size: 17px; }
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .checklist li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; font-size: 15px; color: var(--ink-soft); }
+  .checklist li strong { color: var(--ink); display: block; font-weight: 600; }
+  .check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #e8f5e9; color: #1b5e20;
+    display: grid; place-items: center; font-size: 13px; font-weight: 700; margin-top: 1px;
+  }
+  .hours { margin: 0; display: grid; gap: 10px; }
+  .hours div { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+  .hours div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hours dt { font-weight: 600; }
+  .hours dd { margin: 0; color: var(--ink-soft); text-align: right; }
+  .tip { font-size: 14px; color: var(--ink-soft); background: #eef3fd; border-radius: 10px; padding: 14px 16px; margin: 0; }
+  .tip strong { color: var(--ink); }
+  .policy-link { font-size: 15px; font-weight: 600; text-decoration: none; }
+  .policy-link::after { content: " →"; }
+  .policy-link:hover { text-decoration: underline; }
+
+  /* Fit the embeddable form into the layout */
+  .support-grid .tsf { margin: 0; max-width: none; padding: 36px; border-color: var(--line); border-radius: var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,.04); }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+  .faq-grid .section-head { margin-bottom: 0; }
+  .faq-list { border-top: 1px solid var(--line); }
+  .faq-list details { border-bottom: 1px solid var(--line); }
+  .faq-list summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 22px 0; font-size: 18px; font-weight: 600;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; flex-shrink: 0; }
+  .faq-list details[open] summary::after { transform: rotate(45deg); }
+  .faq-list details p { margin: 0 0 22px; color: var(--ink-soft); max-width: 620px; }
+
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); padding: 64px 0 32px; font-size: 15px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+  .footer-brand p { color: var(--ink-soft); max-width: 280px; margin: 12px 0 0; }
+  .footer-col h4 { margin: 0 0 14px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer-col a { text-decoration: none; color: var(--ink-soft); }
+  .footer-col a:hover { color: var(--ink); }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .support-grid, .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    .support-aside { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .nav-toggle { display: block; }
+    .nav {
+      display: none; position: absolute; top: 68px; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 16px;
+      padding: 20px 24px 24px; background: var(--paper); border-bottom: 1px solid var(--line);
+    }
+    .nav.is-open { display: flex; }
+    .hero { padding: 56px 0 40px; }
+    .section { padding: 64px 0; }
+    .options { padding-bottom: 64px; }
+    .support-grid .tsf { padding: 24px; margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+<style>
+  /* ---- Scoped styles: everything lives under .tsf so it won't clash with your site ---- */
+  .tsf {
+    --tsf-accent: #1f6feb;
+    --tsf-text: #1a1a1a;
+    --tsf-muted: #6b7280;
+    --tsf-border: #d1d5db;
+    --tsf-error: #c62828;
+    --tsf-bg: #ffffff;
+    --tsf-radius: 8px;
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 32px;
+    background: var(--tsf-bg);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--tsf-text);
+    box-sizing: border-box;
+  }
+  .tsf *, .tsf *::before, .tsf *::after { box-sizing: inherit; }
+  .tsf h2 { margin: 0 0 6px; font-size: 24px; }
+  .tsf .tsf-intro { margin: 0 0 24px; color: var(--tsf-muted); font-size: 15px; line-height: 1.5; }
+  .tsf .tsf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tsf .tsf-field { margin-bottom: 18px; }
+  .tsf label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .tsf .tsf-req { color: var(--tsf-error); }
+  .tsf .tsf-hint { display: block; font-weight: 400; font-size: 13px; color: var(--tsf-muted); margin-top: 4px; }
+  .tsf input[type="text"], .tsf input[type="email"], .tsf input[type="url"],
+  .tsf select, .tsf textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--tsf-text);
+    background: #fff;
+    border: 1px solid var(--tsf-border);
+    border-radius: var(--tsf-radius);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .tsf textarea { min-height: 140px; resize: vertical; }
+  .tsf input:focus, .tsf select:focus, .tsf textarea:focus {
+    outline: none;
+    border-color: var(--tsf-accent);
+    box-shadow: 0 0 0 3px rgba(31, 111, 235, .15);
+  }
+  .tsf .tsf-invalid input, .tsf .tsf-invalid select, .tsf .tsf-invalid textarea { border-color: var(--tsf-error); }
+  .tsf .tsf-error { display: none; color: var(--tsf-error); font-size: 13px; margin-top: 4px; }
+  .tsf .tsf-invalid .tsf-error { display: block; }
+  .tsf .tsf-file {
+    display: block;
+    padding: 18px;
+    border: 2px dashed var(--tsf-border);
+    border-radius: var(--tsf-radius);
+    text-align: center;
+    cursor: pointer;
+    color: var(--tsf-muted);
+    font-weight: 400;
+    font-size: 14px;
+  }
+  .tsf .tsf-file:hover, .tsf .tsf-file.tsf-drag { border-color: var(--tsf-accent); color: var(--tsf-accent); }
+  .tsf .tsf-file input { display: none; }
+  .tsf .tsf-file-name { display: block; margin-top: 6px; color: var(--tsf-text); font-weight: 600; }
+  .tsf .tsf-counter { float: right; font-weight: 400; color: var(--tsf-muted); font-size: 12px; }
+  .tsf .tsf-hp { position: absolute; left: -9999px; }
+  .tsf button {
+    width: 100%;
+    padding: 12px 20px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--tsf-accent);
+    border: 0;
+    border-radius: var(--tsf-radius);
+    cursor: pointer;
+  }
+  .tsf button:hover { filter: brightness(1.08); }
+  .tsf button:disabled { opacity: .6; cursor: wait; }
+  .tsf .tsf-status { display: none; margin-top: 16px; padding: 14px; border-radius: var(--tsf-radius); font-size: 15px; }
+  .tsf .tsf-status.tsf-ok { display: block; background: #e8f5e9; color: #1b5e20; }
+  .tsf .tsf-status.tsf-fail { display: block; background: #fdecea; color: var(--tsf-error); }
+  @media (max-width: 560px) {
+    .tsf { padding: 20px; margin: 16px; }
+    .tsf .tsf-row { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Whispo<span>.</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/">Theme</a>
+      <a href="https://whispo-docs.netlify.app">Documentation</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="/support/" aria-current="page">Support</a>
+      <a class="btn" href="#request">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Whispo Support</span>
+      <h1>We're here to help.</h1>
+      <hr class="rule">
+      <p>Pick the support option that works best for you.</p>
+    </div>
+  </section>
+
+  <!-- Support options -->
+  <section class="options" aria-label="Support options">
+    <div class="wrap options-grid">
+      <a class="option" href="https://whispo-docs.netlify.app">
+        <span class="option-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <h3>Search the docs</h3>
+        <p>Step-by-step guides for setup, sections, settings and performance, so you can find answers before opening a request.</p>
+        <span class="more">Browse documentation</span>
+      </a>
+      <a class="option" href="#request">
+        <span class="option-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2V4z"/><path d="M8 9h8M8 12h5"/></svg>
+        </span>
+        <h3>Write to the team</h3>
+        <p>Tell us what's happening, what you expected and where it happens. A screenshot helps us move faster.</p>
+        <span class="more">Open a request</span>
+      </a>
+      <a class="option" href="/changelog/">
+        <span class="option-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+        </span>
+        <h3>Check the changelog</h3>
+        <p>Something looks different after an update? See what changed, what was fixed and what's new in each version.</p>
+        <span class="more">View changelog</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Support request -->
+  <section class="section" id="request">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2>Open a support request.</h2>
+        <p>Specific details help us fix things faster. One issue per request works best.</p>
+      </div>
+
+      <div class="support-grid">
+        <aside class="support-aside">
+          <div class="info-block">
+            <h3>Before you write</h3>
+            <ul class="checklist">
+              <li><span class="check" aria-hidden="true">✓</span><div><strong>Update to the latest Whispo version</strong>Fixes ship regularly, so your issue may already be solved.</div></li>
+              <li><span class="check" aria-hidden="true">✓</span><div><strong>Check the page in a private window</strong>Apps and browser extensions can interfere with the theme.</div></li>
+              <li><span class="check" aria-hidden="true">✓</span><div><strong>Grab the page URL and a screenshot</strong>Showing us the problem is quicker than describing it.</div></li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>Response times</h3>
+            <dl class="hours">
+              <div><dt>Mon – Fri</dt><dd>Replies within 24 hours</dd></div>
+              <div><dt>Sat – Sun</dt><dd>Answered first thing Monday</dd></div>
+            </dl>
+          </div>
+
+          <p class="tip"><strong>Tip:</strong> sending us a collaborator access request for your store usually saves a full round-trip.</p>
+
+          <a class="policy-link" href="/support-policy/">Read the support policy</a>
+        </aside>
+
+        <div class="support-form">
+<!-- ===== Copy from here to the closing </script> to embed on any page ===== -->
+<div class="tsf">
+  <h2>Theme Support Request</h2>
+  <p class="tsf-intro">Tell us what's going wrong and we'll get back to you by email. The more detail you give, the faster we can fix it.</p>
+
+  <!--
+    SET YOUR ENDPOINT: replace the action URL below.
+    e.g. Formspree: https://formspree.io/f/your-id   |   your own backend: /api/support
+  -->
+  <form id="tsf-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" enctype="multipart/form-data" novalidate>
+
+    <div class="tsf-row">
+      <div class="tsf-field">
+        <label for="tsf-name">Name <span class="tsf-req">*</span></label>
+        <input type="text" id="tsf-name" name="name" autocomplete="name" required>
+        <span class="tsf-error">Please enter your name.</span>
+      </div>
+      <div class="tsf-field">
+        <label for="tsf-email">Email <span class="tsf-req">*</span></label>
+        <input type="email" id="tsf-email" name="email" autocomplete="email" required>
+        <span class="tsf-error">Please enter a valid email address.</span>
+      </div>
+    </div>
+
+    <div class="tsf-field">
+      <label for="tsf-store">Store URL <span class="tsf-req">*</span>
+        <span class="tsf-hint">Your .myshopify.com address or live domain</span>
+      </label>
+      <input type="url" id="tsf-store" name="store_url" placeholder="https://your-store.myshopify.com" required>
+      <span class="tsf-error">Please enter your store URL (starting with https://).</span>
+    </div>
+
+    <div class="tsf-row">
+      <div class="tsf-field">
+        <label for="tsf-version">Theme version
+          <span class="tsf-hint">Online Store → Themes → ⋯ → Edit theme info</span>
+        </label>
+        <input type="text" id="tsf-version" name="theme_version" value="1.0.0">
+      </div>
+      <div class="tsf-field">
+        <label for="tsf-page">Page involved</label>
+        <select id="tsf-page" name="page">
+          <option value="">Select a page</option>
+          <option>Home page</option>
+          <option>Product page</option>
+          <option>Collection page</option>
+          <option>Cart / Cart drawer</option>
+          <option>Search</option>
+          <option>Blog / Article</option>
+          <option>Custom page</option>
+          <option>Header / Footer (all pages)</option>
+          <option>Theme editor / Settings</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tsf-field">
+      <label for="tsf-section">Section involved
+        <span class="tsf-hint">e.g. Slideshow, Featured collection, Image with text</span>
+      </label>
+      <input type="text" id="tsf-section" name="section">
+    </div>
+
+    <div class="tsf-field">
+      <label for="tsf-desc">Description of the problem <span class="tsf-req">*</span>
+        <span class="tsf-counter" id="tsf-count">0 / 2000</span>
+      </label>
+      <textarea id="tsf-desc" name="description" maxlength="2000" required
+        placeholder="What did you expect to happen, what happens instead, and the steps to reproduce it. Mention the device/browser if relevant."></textarea>
+      <span class="tsf-error">Please describe the problem (at least 20 characters).</span>
+    </div>
+
+    <div class="tsf-field">
+      <label>Screenshot <span class="tsf-hint" style="display:inline">(optional, PNG/JPG/WebP/GIF, max 5 MB)</span></label>
+      <label class="tsf-file" id="tsf-drop">
+        Click to upload or drag an image here
+        <input type="file" id="tsf-shot" name="screenshot" accept="image/png,image/jpeg,image/webp,image/gif">
+        <span class="tsf-file-name" id="tsf-file-name"></span>
+      </label>
+      <span class="tsf-error" id="tsf-file-error">File must be an image under 5 MB.</span>
+    </div>
+
+    <!-- Honeypot: hidden from people, bots fill it in -->
+    <div class="tsf-hp" aria-hidden="true">
+      <label for="tsf-website">Leave this empty</label>
+      <input type="text" id="tsf-website" name="_gotcha" tabindex="-1" autocomplete="off">
+    </div>
+
+    <input type="hidden" name="_subject" value="Theme support request">
+
+    <button type="submit" id="tsf-submit">Send request</button>
+    <div class="tsf-status" id="tsf-status" role="status" aria-live="polite"></div>
+  </form>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('tsf-form');
+  var desc = document.getElementById('tsf-desc');
+  var count = document.getElementById('tsf-count');
+  var fileInput = document.getElementById('tsf-shot');
+  var fileName = document.getElementById('tsf-file-name');
+  var drop = document.getElementById('tsf-drop');
+  var status = document.getElementById('tsf-status');
+  var submit = document.getElementById('tsf-submit');
+  var MAX_SIZE = 5 * 1024 * 1024;
+
+  function setInvalid(el, bad) {
+    el.closest('.tsf-field').classList.toggle('tsf-invalid', bad);
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+
+  function checkField(el) {
+    var v = el.value.trim();
+    var bad = false;
+    if (el.required && !v) bad = true;
+    if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) bad = true;
+    if (el.type === 'url' && v) {
+      // Be forgiving: add https:// if the customer left it off
+      if (!/^https?:\/\//i.test(v)) { v = 'https://' + v; el.value = v; }
+      try { new URL(v); } catch (e) { bad = true; }
+    }
+    if (el === desc && v.length < 20) bad = true;
+    setInvalid(el, bad);
+    return !bad;
+  }
+
+  function checkFile() {
+    var f = fileInput.files[0];
+    var bad = !!f && (!/^image\//.test(f.type) || f.size > MAX_SIZE);
+    setInvalid(fileInput, bad);
+    return !bad;
+  }
+
+  form.querySelectorAll('input[required], textarea[required]').forEach(function (el) {
+    el.addEventListener('blur', function () { checkField(el); });
+    el.addEventListener('input', function () {
+      if (el.closest('.tsf-field').classList.contains('tsf-invalid')) checkField(el);
+    });
+  });
+
+  desc.addEventListener('input', function () { count.textContent = desc.value.length + ' / 2000'; });
+
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files[0];
+    fileName.textContent = f ? f.name + ' (' + (f.size / 1024 / 1024).toFixed(2) + ' MB)' : '';
+    checkFile();
+  });
+
+  ['dragenter', 'dragover'].forEach(function (e) {
+    drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('tsf-drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (e) {
+    drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.remove('tsf-drag'); });
+  });
+  drop.addEventListener('drop', function (ev) {
+    if (ev.dataTransfer.files.length) {
+      fileInput.files = ev.dataTransfer.files;
+      fileInput.dispatchEvent(new Event('change'));
+    }
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    status.className = 'tsf-status';
+
+    var ok = true;
+    form.querySelectorAll('input[required], textarea[required]').forEach(function (el) {
+      if (!checkField(el)) ok = false;
+    });
+    if (!checkFile()) ok = false;
+    if (!ok) {
+      var first = form.querySelector('.tsf-invalid input, .tsf-invalid textarea');
+      if (first) first.focus();
+      return;
+    }
+
+    if (!document.getElementById('tsf-version').value.trim()) {
+      document.getElementById('tsf-version').value = '1.0.0';
+    }
+
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        fileName.textContent = '';
+        count.textContent = '0 / 2000';
+        status.textContent = 'Thanks! Your request has been sent. We\'ll reply to your email soon.';
+        status.className = 'tsf-status tsf-ok';
+      })
+      .catch(function () {
+        status.textContent = 'Sorry, something went wrong sending your request. Please try again or email us directly.';
+        status.className = 'tsf-status tsf-fail';
+      })
+      .finally(function () {
+        submit.disabled = false;
+        submit.textContent = 'Send request';
+      });
+  });
+})();
+</script>
+<!-- ===== End of embeddable form ===== -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Asked and answered.</h2>
+        <p>Quick answers to the questions we hear most often.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How do I give your team access to my store?</summary>
+          <p>In your Shopify admin, go to <strong>Settings → Users and permissions</strong> and accept our collaborator request, or send one with theme access only. We never need access to orders or customer data.</p>
+        </details>
+        <details>
+          <summary>Will updating Whispo erase my customizations?</summary>
+          <p>No. Your theme settings and content are stored in your store and carry over. If you've edited the theme code, duplicate your theme first and we'll help you move those changes across.</p>
+        </details>
+        <details>
+          <summary>Do you help with customizations beyond theme settings?</summary>
+          <p>We'll tell you whether the theme settings can do what you need and point you to guidance for code changes. Full custom development is outside theme support.</p>
+        </details>
+        <details>
+          <summary>I bought Whispo but it's not showing in my store.</summary>
+          <p>Make sure you're logged into the store you bought it for, then check <strong>Online Store → Themes</strong>. If it's still missing, send us a request with your order number.</p>
+        </details>
+        <details>
+          <summary>How do refunds work?</summary>
+          <p>Theme purchases go through the Shopify Theme Store and follow Shopify's theme refund policy. If something isn't working, contact us first and we'll do our best to fix it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/">Whispo<span>.</span></a>
+        <p>A Shopify theme built for clean, fast storefronts.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Theme</h4>
+        <ul>
+          <li><a href="/">Whispo</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/support/">Contact</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://whispo-docs.netlify.app">Documentation</a></li>
+          <li><a href="/support-policy/">Support policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Whispo. All rights reserved.</span>
+      <span>Built for the Shopify Theme Store</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu + footer year
+  (function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
